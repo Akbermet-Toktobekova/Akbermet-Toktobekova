@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akbermet Toktobekova — Software Engineer & Product Thinker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090B0E;
+      --card-bg: rgba(255, 255, 255, 0.035);
+      --card-border: rgba(255, 255, 255, 0.07);
+      --card-hover: rgba(255, 255, 255, 0.06);
+      --accent: #3B82F6;
+      --accent-glow: rgba(59, 130, 246, 0.25);
+      --purple: #8B5CF6;
+      --emerald: #10B981;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      padding: 0;
+    }
+
+    /* Subtle ambient glows */
+    .glow-1 {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, rgba(0,0,0,0) 70%);
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      filter: blur(100px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .glow-2 {
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, rgba(0,0,0,0) 70%);
+      top: 600px;
+      right: -100px;
+      filter: blur(90px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 72px 24px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header & Hero */
+    header {
+      margin-bottom: 56px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #93C5FD;
+      margin-bottom: 24px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    h1 {
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.bio {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 28px;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    p.bio strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .social-btn:hover {
+      background: var(--card-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Section styling */
+    section {
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--card-border);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px;
+      transition: all 0.25s ease;
+      position: relative;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .project-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(255, 255, 255, 0.16);
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      gap: 16px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-icon {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+
+    .card-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      color: #60A5FA;
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .external-arrow {
+      color: var(--text-dim);
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .project-card:hover .external-arrow {
+      color: #FFFFFF;
+      transform: translate(2px, -2px);
+    }
+
+    .card-desc {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      color: #CBD5E1;
+    }
+
+    /* Skills Cloud */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .skill-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-items {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Education Box */
+    .edu-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .edu-inst {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .edu-degree {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .edu-year {
+      font-size: 13px;
+      font-weight: 600;
+      color: #93C5FD;
+      background: rgba(59, 130, 246, 0.1);
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    /* Footer */
+    footer {
+      padding-top: 32px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 34px;
+      }
+      .wrapper {
+        padding: 48px 18px 60px;
+      }
+      .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+
+  <div class="wrapper">
+    <!-- HERO HEADER -->
+    <header>
+      <div class="status-pill">
+        <div class="status-dot"></div>
+        <span>Available for SWE & Product Roles</span>
+      </div>
+
+      <h1>Akbermet Toktobekova</h1>
+      <p class="bio">
+        <strong>Software Engineer & Product Thinker</strong> based in Budapest. 
+        I combine technical engineering with product-minded systems design — crafting intelligent multi-agent AI platforms, full-stack applications, and resilient digital architectures.
+      </p>
+
+      <div class="social-links">
+        <a href="https://github.com/Akbermet-Toktobekova" target="_blank" class="social-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="mailto:akbermet@example.com" class="social-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Get in Touch
+        </a>
+      </div>
+    </header>
+
+    <!-- FEATURED PROJECTS -->
+    <section>
+      <div class="section-title">Featured Projects</div>
+      <div class="projects-grid">
+
+        <!-- VELA -->
+        <a href="https://github.com/Akbermet-Toktobekova/Vela" target="_blank" class="project-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-icon">🚀</span>
+              <div>
+                <div class="card-title">Vela — AI Financial Assistant</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="card-badge">BSc Thesis</span>
+              <svg class="external-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </div>
+          </div>
+          <p class="card-desc">
+            An intelligent multi-agent financial advisor orchestrating specialized sub-agents (Budgeting 50/30/20, Debt Avalanche, Savings Coach) with automated NFC & bank push notification ingestion for zero-tap tracking.
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">React Native (Expo)</span>
+            <span class="tech-tag">FastAPI (Python)</span>
+            <span class="tech-tag">CrewAI Multi-Agents</span>
+            <span class="tech-tag">Cloud APIs</span>
+            <span class="tech-tag">EAS Cloud</span>
+          </div>
+        </a>
+
+        <!-- PETALCROWN -->
+        <a href="https://github.com/Akbermet-Toktobekova/petalcrown" target="_blank" class="project-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-icon">👑</span>
+              <div>
+                <div class="card-title">PetalCrown — Celebration Platform</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="card-badge">Full Stack</span>
+              <svg class="external-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </div>
+          </div>
+          <p class="card-desc">
+            An interactive full-stack event planning web application featuring dynamic drag-and-drop party timeline building, real-time booking steppers, and role-based access management.
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">Laravel 11 REST API</span>
+            <span class="tech-tag">React 18 SPA</span>
+            <span class="tech-tag">TypeScript</span>
+            <span class="tech-tag">TanStack Query v5</span>
+            <span class="tech-tag">dnd-kit</span>
+          </div>
+        </a>
+
+        <!-- LAUZHACK 2025 -->
+        <a href="https://github.com/Akbermet-Toktobekova/Lauz_hack_2025" target="_blank" class="project-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-icon">⚡</span>
+              <div>
+                <div class="card-title">LauzHack 2025 — AI Fraud Detection & RAG</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="card-badge">Hackathon</span>
+              <svg class="external-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </div>
+          </div>
+          <p class="card-desc">
+            Advanced financial risk assessment and conversational Q&A system utilizing explainable AI, RAG pipelines, and local LLM inference for transaction anomaly auditing.
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Flask</span>
+            <span class="tech-tag">LLaMA 20B</span>
+            <span class="tech-tag">RAG Pipelines</span>
+            <span class="tech-tag">Pandas</span>
+          </div>
+        </a>
+
+        <!-- MINI TRANSPORT TYCOON -->
+        <a href="https://github.com/Akbermet-Toktobekova/mini-transport-tycoon" target="_blank" class="project-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-icon">🚂</span>
+              <div>
+                <div class="card-title">Mini Transport Tycoon</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="card-badge">Software Tech</span>
+              <svg class="external-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </div>
+          </div>
+          <p class="card-desc">
+            A 2D transport and economic simulation game with procedural map generation, routing algorithms, supply chain economics, and vehicle maintenance systems.
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">Python 3.14</span>
+            <span class="tech-tag">Pygame</span>
+            <span class="tech-tag">MVC Architecture</span>
+            <span class="tech-tag">OOP & Algorithms</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- SKILLS & CAPABILITIES -->
+    <section>
+      <div class="section-title">Technical Expertise</div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-title">📱 Frontend & Mobile</div>
+          <div class="skill-items">React Native (Expo), React.js, TypeScript, TailwindCSS, NativeWind, TanStack Query, Responsive Web Design</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">⚙️ Backend & Systems</div>
+          <div class="skill-items">Python (FastAPI, Flask), PHP (Laravel 11, REST APIs), Node.js, PostgreSQL, MongoDB, Firebase Firestore</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">🤖 AI & Agentic Systems</div>
+          <div class="skill-items">CrewAI Multi-Agent Systems, Claude & OpenAI Cloud APIs, Prompt Engineering, RAG Pipelines, Local LLMs</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-title">💡 Product & Design</div>
+          <div class="skill-items">User Journey Mapping, Product Specs, UX/UI Design, Rapid Prototyping, Technical Documentation</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section>
+      <div class="section-title">Education</div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-inst">Eötvös Loránd University (ELTE)</div>
+          <div class="edu-degree">Bachelor of Science (BSc) in Computer Science</div>
+        </div>
+        <div class="edu-year">Budapest, Hungary</div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>© 2026 Akbermet Toktobekova · Built with clean HTML & CSS</div>
+      <div>
+        <a href="https://github.com/Akbermet-Toktobekova" target="_blank">github.com/Akbermet-Toktobekova</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
