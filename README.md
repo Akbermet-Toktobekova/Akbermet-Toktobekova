@@ -40,7 +40,3 @@ I am a passionate **Developer with a strong leaning towards Product Management**
 > - **Stack:** Python, Flask, LLaMA 20B, RAG, Pandas
 
 <br/>
-
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Akbermet-Toktobekova&show_icons=true&theme=radical" alt="GitHub Stats" />
-</div>
